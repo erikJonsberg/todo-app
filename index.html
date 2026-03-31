@@ -7,6 +7,12 @@
 			content="width=device-width, initial-scale=1.0"
 		/>
 		<title>Todo App</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
 		<style>
 			*,
 			*::before,
@@ -17,140 +23,281 @@
 			}
 
 			:root {
-				--bg: #f0f2f5;
-				--container-bg: #ffffff;
-				--shadow: rgba(0, 0, 0, 0.1);
-				--heading: #1a1a2e;
-				--input-border: #e0e0e0;
-				--input-text: #333;
-				--item-bg: #f8f8ff;
-				--item-border: #e8e8f0;
-				--text: #333;
-				--text-muted: #b0b0b0;
-				--completed-bg: #f4f4f4;
-				--completed-border: #e0e0e0;
-				--checkbox-border: #c0b8ff;
+				--bg-from: #667eea;
+				--bg-to: #764ba2;
+				--container-bg: rgba(255, 255, 255, 0.95);
+				--container-border: rgba(255, 255, 255, 0.6);
+				--shadow: rgba(102, 126, 234, 0.35);
+				--heading: #1e1b4b;
+				--subtext: #6366f1;
+				--input-border: #e0e7ff;
+				--input-bg: #f5f7ff;
+				--input-text: #1e1b4b;
+				--input-focus-border: #6366f1;
+				--input-focus-shadow: rgba(99, 102, 241, 0.2);
+				--item-bg: #ffffff;
+				--item-border: #e0e7ff;
+				--item-shadow: rgba(99, 102, 241, 0.08);
+				--item-hover-shadow: rgba(99, 102, 241, 0.18);
+				--text: #1e1b4b;
+				--text-muted: #a5b4fc;
+				--completed-bg: #f8faff;
+				--completed-border: #e0e7ff;
+				--completed-text: #c4c9f0;
+				--checkbox-border: #c7d2fe;
 				--checkbox-bg: #fff;
-				--delete-hover-bg: #fde8e8;
+				--accent: #6366f1;
+				--accent-hover: #4f46e5;
+				--accent-light: #eef2ff;
+				--delete-color: #a5b4fc;
+				--delete-hover-color: #ef4444;
+				--delete-hover-bg: #fef2f2;
+				--progress-bg: #e0e7ff;
+				--progress-fill: #6366f1;
+				--badge-bg: #eef2ff;
+				--badge-text: #6366f1;
+				--toggle-border: #e0e7ff;
+				--toggle-hover-bg: #eef2ff;
 			}
 
 			[data-theme='dark'] {
-				--bg: #1a1a2e;
-				--container-bg: #16213e;
-				--shadow: rgba(0, 0, 0, 0.4);
-				--heading: #e0e0ff;
-				--input-border: #3a3a5c;
-				--input-text: #e0e0e0;
-				--item-bg: #0f3460;
-				--item-border: #1a3a6e;
-				--text: #e0e0e0;
-				--text-muted: #7070a0;
-				--completed-bg: #1a1a2e;
-				--completed-border: #2a2a4e;
-				--checkbox-border: #6c63ff;
-				--checkbox-bg: #16213e;
-				--delete-hover-bg: #3a1a1a;
+				--bg-from: #0f0c29;
+				--bg-to: #302b63;
+				--container-bg: rgba(22, 20, 50, 0.97);
+				--container-border: rgba(99, 102, 241, 0.2);
+				--shadow: rgba(0, 0, 0, 0.5);
+				--heading: #e0e7ff;
+				--subtext: #a5b4fc;
+				--input-border: #312e81;
+				--input-bg: #1e1b4b;
+				--input-text: #e0e7ff;
+				--input-focus-border: #818cf8;
+				--input-focus-shadow: rgba(129, 140, 248, 0.25);
+				--item-bg: #1e1b4b;
+				--item-border: #312e81;
+				--item-shadow: rgba(0, 0, 0, 0.25);
+				--item-hover-shadow: rgba(99, 102, 241, 0.25);
+				--text: #e0e7ff;
+				--text-muted: #4c4f8a;
+				--completed-bg: #161430;
+				--completed-border: #2d2b60;
+				--completed-text: #4c4f8a;
+				--checkbox-border: #4338ca;
+				--checkbox-bg: #1e1b4b;
+				--accent: #818cf8;
+				--accent-hover: #6366f1;
+				--accent-light: #1e1b4b;
+				--delete-color: #4c4f8a;
+				--delete-hover-color: #f87171;
+				--delete-hover-bg: #2d1515;
+				--progress-bg: #1e1b4b;
+				--progress-fill: #818cf8;
+				--badge-bg: #1e1b4b;
+				--badge-text: #818cf8;
+				--toggle-border: #312e81;
+				--toggle-hover-bg: #1e1b4b;
 			}
 
 			body {
-				font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-				background: var(--bg);
+				font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+				background: linear-gradient(135deg, var(--bg-from), var(--bg-to));
 				display: flex;
 				justify-content: center;
-				padding: 60px 16px;
+				align-items: flex-start;
+				padding: 64px 16px 80px;
 				min-height: 100vh;
-				transition: background 0.3s;
+				transition:
+					background 0.4s ease,
+					color 0.4s ease;
+				background-attachment: fixed;
 			}
 
 			.container {
 				background: var(--container-bg);
-				border-radius: 12px;
-				box-shadow: 0 4px 20px var(--shadow);
-				padding: 32px;
+				border: 1px solid var(--container-border);
+				border-radius: 20px;
+				box-shadow:
+					0 20px 60px var(--shadow),
+					0 4px 16px rgba(0, 0, 0, 0.08);
+				padding: 36px 32px;
 				width: 100%;
-				max-width: 480px;
+				max-width: 500px;
 				height: fit-content;
 				transition:
-					background 0.3s,
-					box-shadow 0.3s;
+					background 0.4s ease,
+					box-shadow 0.4s ease,
+					border-color 0.4s ease;
+				animation: containerPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+			}
+
+			@keyframes containerPop {
+				from {
+					opacity: 0;
+					transform: scale(0.96) translateY(12px);
+				}
+				to {
+					opacity: 1;
+					transform: scale(1) translateY(0);
+				}
 			}
 
 			.header {
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				margin-bottom: 24px;
+				margin-bottom: 28px;
+			}
+
+			.header-left {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
 			}
 
 			h1 {
-				font-size: 1.75rem;
+				font-size: 1.9rem;
 				font-weight: 700;
 				color: var(--heading);
-				transition: color 0.3s;
+				letter-spacing: -0.03em;
+				line-height: 1.1;
+				transition: color 0.4s;
+			}
+
+			.subtitle {
+				font-size: 0.78rem;
+				font-weight: 500;
+				color: var(--subtext);
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				transition: color 0.4s;
 			}
 
 			#theme-toggle {
 				background: none;
-				border: 2px solid var(--input-border);
-				border-radius: 8px;
-				width: 38px;
-				height: 38px;
-				font-size: 1.2rem;
+				border: 1.5px solid var(--toggle-border);
+				border-radius: 10px;
+				width: 40px;
+				height: 40px;
+				font-size: 1.15rem;
 				cursor: pointer;
 				display: flex;
 				align-items: center;
 				justify-content: center;
 				transition:
 					border-color 0.2s,
-					background 0.2s;
+					background 0.2s,
+					transform 0.2s;
 				flex-shrink: 0;
 			}
 
 			#theme-toggle:hover {
-				border-color: #6c63ff;
-				background: var(--item-bg);
+				border-color: var(--accent);
+				background: var(--toggle-hover-bg);
+				transform: rotate(12deg) scale(1.08);
+			}
+
+			.stats-row {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				margin-bottom: 20px;
+			}
+
+			.task-badge {
+				font-size: 0.78rem;
+				font-weight: 600;
+				color: var(--badge-text);
+				background: var(--badge-bg);
+				border-radius: 20px;
+				padding: 3px 10px;
+				transition:
+					background 0.3s,
+					color 0.3s;
+				white-space: nowrap;
+			}
+
+			.progress-bar-wrap {
+				flex: 1;
+				height: 6px;
+				background: var(--progress-bg);
+				border-radius: 99px;
+				overflow: hidden;
+				transition: background 0.3s;
+			}
+
+			.progress-bar-fill {
+				height: 100%;
+				background: linear-gradient(90deg, var(--accent), #a78bfa);
+				border-radius: 99px;
+				transition:
+					width 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+					background 0.4s;
+				width: 0%;
 			}
 
 			.input-row {
 				display: flex;
-				gap: 8px;
-				margin-bottom: 24px;
+				gap: 10px;
+				margin-bottom: 28px;
 			}
 
 			#todo-input {
 				flex: 1;
-				padding: 10px 14px;
-				border: 2px solid var(--input-border);
-				border-radius: 8px;
-				font-size: 1rem;
+				padding: 12px 16px;
+				border: 1.5px solid var(--input-border);
+				border-radius: 12px;
+				font-size: 0.95rem;
+				font-family: inherit;
+				font-weight: 500;
 				color: var(--input-text);
-				background: var(--container-bg);
+				background: var(--input-bg);
 				outline: none;
 				transition:
 					border-color 0.2s,
-					background 0.3s,
-					color 0.3s;
+					background 0.4s,
+					color 0.4s,
+					box-shadow 0.2s;
+			}
+
+			#todo-input::placeholder {
+				color: var(--text-muted);
+				font-weight: 400;
 			}
 
 			#todo-input:focus {
-				border-color: #6c63ff;
+				border-color: var(--input-focus-border);
+				box-shadow: 0 0 0 4px var(--input-focus-shadow);
+				background: var(--container-bg);
 			}
 
 			#add-btn {
-				padding: 10px 20px;
-				background: #6c63ff;
+				padding: 12px 22px;
+				background: linear-gradient(135deg, var(--accent), #a78bfa);
 				color: #fff;
 				border: none;
-				border-radius: 8px;
-				font-size: 1rem;
+				border-radius: 12px;
+				font-size: 0.95rem;
+				font-family: inherit;
 				font-weight: 600;
 				cursor: pointer;
-				transition: background 0.2s;
+				transition:
+					opacity 0.2s,
+					transform 0.15s,
+					box-shadow 0.2s;
 				white-space: nowrap;
+				box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+				letter-spacing: 0.01em;
 			}
 
 			#add-btn:hover {
-				background: #574fd6;
+				opacity: 0.9;
+				transform: translateY(-1px);
+				box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+			}
+
+			#add-btn:active {
+				transform: translateY(0) scale(0.97);
+				box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
 			}
 
 			#todo-list {
@@ -166,53 +313,81 @@
 				justify-content: space-between;
 				background: var(--item-bg);
 				border: 1px solid var(--item-border);
-				border-radius: 8px;
-				padding: 12px 14px;
-				animation: slideIn 0.2s ease;
+				border-radius: 12px;
+				padding: 13px 14px;
+				animation: slideIn 0.28s cubic-bezier(0.34, 1.3, 0.64, 1) both;
 				transition:
 					background 0.3s,
-					border-color 0.3s;
+					border-color 0.3s,
+					box-shadow 0.2s,
+					opacity 0.25s ease,
+					transform 0.25s ease;
+				box-shadow: 0 2px 8px var(--item-shadow);
+			}
+
+			.todo-item:hover {
+				box-shadow: 0 4px 16px var(--item-hover-shadow);
+				transform: translateY(-1px);
+			}
+
+			.todo-item.removing {
+				opacity: 0;
+				transform: translateX(16px) scale(0.97);
+				pointer-events: none;
 			}
 
 			@keyframes slideIn {
 				from {
 					opacity: 0;
-					transform: translateY(-6px);
+					transform: translateY(-10px) scale(0.97);
 				}
 				to {
 					opacity: 1;
-					transform: translateY(0);
+					transform: translateY(0) scale(1);
 				}
 			}
 
 			.todo-checkbox {
 				appearance: none;
 				-webkit-appearance: none;
-				width: 18px;
-				height: 18px;
-				min-width: 18px;
+				width: 20px;
+				height: 20px;
+				min-width: 20px;
 				border: 2px solid var(--checkbox-border);
-				border-radius: 4px;
+				border-radius: 6px;
 				cursor: pointer;
-				margin-right: 10px;
+				margin-right: 12px;
 				background: var(--checkbox-bg);
 				transition:
-					background 0.15s,
-					border-color 0.15s;
+					background 0.18s,
+					border-color 0.18s,
+					transform 0.18s;
 				position: relative;
 				flex-shrink: 0;
 			}
 
+			.todo-checkbox:hover {
+				border-color: var(--accent);
+				transform: scale(1.1);
+			}
+
 			.todo-checkbox:checked {
-				background: #6c63ff;
-				border-color: #6c63ff;
+				background: linear-gradient(135deg, var(--accent), #a78bfa);
+				border-color: var(--accent);
+				animation: checkPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+			}
+
+			@keyframes checkPop {
+				0% { transform: scale(1); }
+				50% { transform: scale(1.25); }
+				100% { transform: scale(1); }
 			}
 
 			.todo-checkbox:checked::after {
 				content: '';
 				position: absolute;
-				left: 4px;
-				top: 1px;
+				left: 5px;
+				top: 2px;
 				width: 5px;
 				height: 9px;
 				border: 2px solid #fff;
@@ -222,64 +397,107 @@
 			}
 
 			.todo-text {
-				font-size: 0.95rem;
+				font-size: 0.93rem;
+				font-weight: 500;
 				color: var(--text);
 				word-break: break-word;
 				flex: 1;
-				margin-right: 12px;
-				transition: color 0.2s;
+				margin-right: 10px;
+				transition:
+					color 0.25s,
+					text-decoration-color 0.25s;
+				line-height: 1.5;
 			}
 
 			.todo-item.completed .todo-text {
 				text-decoration: line-through;
-				color: var(--text-muted);
+				text-decoration-color: var(--completed-text);
+				color: var(--completed-text);
 			}
 
 			.todo-item.completed {
 				background: var(--completed-bg);
 				border-color: var(--completed-border);
+				box-shadow: none;
+			}
+
+			.todo-item.completed:hover {
+				transform: none;
+				box-shadow: none;
 			}
 
 			.delete-btn {
 				background: none;
 				border: none;
-				color: var(--text-muted);
-				font-size: 1.1rem;
+				color: var(--delete-color);
+				font-size: 1rem;
 				cursor: pointer;
 				line-height: 1;
-				padding: 2px 6px;
-				border-radius: 4px;
+				padding: 4px 7px;
+				border-radius: 7px;
 				transition:
-					color 0.2s,
-					background 0.2s;
+					color 0.18s,
+					background 0.18s,
+					transform 0.18s;
 				flex-shrink: 0;
 			}
 
 			.delete-btn:hover {
-				color: #e53935;
+				color: var(--delete-hover-color);
 				background: var(--delete-hover-bg);
+				transform: scale(1.15);
+			}
+
+			.delete-btn:active {
+				transform: scale(0.9);
 			}
 
 			.empty-state {
 				text-align: center;
 				color: var(--text-muted);
-				font-size: 0.9rem;
-				padding: 20px 0;
+				font-size: 0.88rem;
+				font-weight: 500;
+				padding: 28px 0 16px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 8px;
+				animation: fadeIn 0.3s ease;
+			}
+
+			.empty-state .empty-icon {
+				font-size: 2.2rem;
+				line-height: 1;
+			}
+
+			@keyframes fadeIn {
+				from { opacity: 0; transform: translateY(6px); }
+				to { opacity: 1; transform: translateY(0); }
 			}
 		</style>
 	</head>
 	<body>
 		<div class="container">
 			<div class="header">
-				<h1>Todo App</h1>
+				<div class="header-left">
+					<h1>My Tasks</h1>
+					<span class="subtitle">Stay organised</span>
+				</div>
 				<button id="theme-toggle" aria-label="Toggle dark/light theme">🌙</button>
+			</div>
+
+			<div class="stats-row">
+				<span class="task-badge" id="task-badge">0 tasks</span>
+				<div class="progress-bar-wrap">
+					<div class="progress-bar-fill" id="progress-fill"></div>
+				</div>
 			</div>
 
 			<div class="input-row">
 				<input
 					type="text"
 					id="todo-input"
-					placeholder="Add a new task..."
+					placeholder="What needs to be done?"
 					maxlength="200"
 					autocomplete="off"
 				/>
@@ -287,10 +505,8 @@
 			</div>
 
 			<ul id="todo-list">
-				<li
-					class="empty-state"
-					id="empty-msg"
-				>
+				<li class="empty-state" id="empty-msg">
+					<span class="empty-icon">✨</span>
 					No tasks yet. Add one above!
 				</li>
 			</ul>
@@ -302,6 +518,8 @@
 			const list = document.getElementById('todo-list');
 			const emptyMsg = document.getElementById('empty-msg');
 			const themeToggle = document.getElementById('theme-toggle');
+			const taskBadge = document.getElementById('task-badge');
+			const progressFill = document.getElementById('progress-fill');
 
 			const STORAGE_KEY = 'todos';
 			const THEME_KEY = 'theme';
@@ -334,9 +552,17 @@
 				localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
 			}
 
-			function updateEmptyState() {
-				const hasItems = list.querySelectorAll('.todo-item').length > 0;
-				emptyMsg.style.display = hasItems ? 'none' : 'block';
+			function updateStats() {
+				const items = list.querySelectorAll('.todo-item');
+				const total = items.length;
+				const done = list.querySelectorAll('.todo-item.completed').length;
+
+				emptyMsg.style.display = total > 0 ? 'none' : 'flex';
+
+				const label = total === 1 ? '1 task' : `${total} tasks`;
+				taskBadge.textContent = done > 0 ? `${done}/${total} done` : label;
+
+				progressFill.style.width = total > 0 ? `${(done / total) * 100}%` : '0%';
 			}
 
 			function createTodoElement(text, completed = false) {
@@ -350,6 +576,7 @@
 				checkbox.setAttribute('aria-label', 'Mark task complete');
 				checkbox.addEventListener('change', () => {
 					li.classList.toggle('completed', checkbox.checked);
+					updateStats();
 					saveTodos();
 				});
 
@@ -362,9 +589,12 @@
 				deleteBtn.setAttribute('aria-label', 'Delete task');
 				deleteBtn.textContent = '✕';
 				deleteBtn.addEventListener('click', () => {
-					li.remove();
-					updateEmptyState();
-					saveTodos();
+					li.classList.add('removing');
+					setTimeout(() => {
+						li.remove();
+						updateStats();
+						saveTodos();
+					}, 250);
 				});
 
 				li.appendChild(checkbox);
@@ -381,7 +611,7 @@
 
 				input.value = '';
 				input.focus();
-				updateEmptyState();
+				updateStats();
 				saveTodos();
 			}
 
@@ -404,7 +634,7 @@
 			});
 
 			loadTodos();
-			updateEmptyState();
+			updateStats();
 			loadTheme();
 		</script>
 	</body>
